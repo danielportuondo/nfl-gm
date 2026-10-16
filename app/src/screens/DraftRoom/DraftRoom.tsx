@@ -307,6 +307,68 @@ export function DraftRoom({
 
         <div style={{ height: 'var(--sp-4)' }} />
 
+        <div
+          style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--sp-3)', alignItems: 'center' }}
+        >
+          <Button
+            type="button"
+            variant="primary"
+            busy={busy}
+            busyLabel="Working…"
+            disabled={!onClock || !selected}
+            onClick={() => selected && onMakePick(selected)}
+          >
+            {selectedName ? `Make pick: ${selectedName}` : 'Make pick'}
+          </Button>
+          {onClock && !selected && (
+            <span style={{ color: 'var(--text-2)' }}>
+              Select a prospect below to make your pick.
+            </span>
+          )}
+          <Button
+            type="button"
+            variant="secondary"
+            busy={busy}
+            busyLabel="Working…"
+            disabled={complete}
+            onClick={onAutoPick}
+          >
+            Auto pick
+          </Button>
+          <Button
+            type="button"
+            variant="secondary"
+            busy={busy}
+            busyLabel="Working…"
+            disabled={complete || onClock}
+            onClick={onSimNextPick}
+          >
+            Sim next pick
+          </Button>
+          <Button
+            type="button"
+            variant="secondary"
+            busy={busy}
+            busyLabel="Working…"
+            disabled={complete || onClock}
+            onClick={onSimToMyPick}
+          >
+            Sim to my pick
+          </Button>
+          <Button
+            type="button"
+            variant="ghost"
+            busy={busy}
+            busyLabel="Working…"
+            disabled={complete}
+            onClick={onFinishDraft}
+          >
+            Finish draft
+          </Button>
+        </div>
+
+        <div style={{ height: 'var(--sp-4)' }} />
+
         <Panel title="Draft board" variant="sunken" revealIndex={1}>
           <div
             role="tablist"
@@ -393,68 +455,6 @@ export function DraftRoom({
             </div>
           )}
         </Panel>
-
-        <div style={{ height: 'var(--sp-4)' }} />
-
-        <div
-          style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--sp-3)', alignItems: 'center' }}
-        >
-          <Button
-            type="button"
-            variant="primary"
-            busy={busy}
-            busyLabel="Working…"
-            disabled={!onClock || !selected}
-            onClick={() => selected && onMakePick(selected)}
-          >
-            {selectedName ? `Make pick: ${selectedName}` : 'Make pick'}
-          </Button>
-          {onClock && !selected && (
-            <span style={{ color: 'var(--text-2)' }}>
-              Select a prospect above to make your pick.
-            </span>
-          )}
-          <Button
-            type="button"
-            variant="secondary"
-            busy={busy}
-            busyLabel="Working…"
-            disabled={complete}
-            onClick={onAutoPick}
-          >
-            Auto pick
-          </Button>
-          <Button
-            type="button"
-            variant="secondary"
-            busy={busy}
-            busyLabel="Working…"
-            disabled={complete || onClock}
-            onClick={onSimNextPick}
-          >
-            Sim next pick
-          </Button>
-          <Button
-            type="button"
-            variant="secondary"
-            busy={busy}
-            busyLabel="Working…"
-            disabled={complete || onClock}
-            onClick={onSimToMyPick}
-          >
-            Sim to my pick
-          </Button>
-          <Button
-            type="button"
-            variant="ghost"
-            busy={busy}
-            busyLabel="Working…"
-            disabled={complete}
-            onClick={onFinishDraft}
-          >
-            Finish draft
-          </Button>
-        </div>
 
         <div style={{ height: 'var(--sp-4)' }} />
 
