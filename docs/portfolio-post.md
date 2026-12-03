@@ -14,6 +14,7 @@ liveLabel: 'Pick a team'
 liveNote: 'Runs entirely in your browser. No account, and your save stays on your device. Unofficial fan project; data from nflverse (CC BY 4.0).'
 repoUrl: 'https://github.com/danielportuondo/nfl-gm'
 shot: '/images/projects/gridiron-gm.png'
+cardShot: '/images/projects/gridiron-gm-card.png'
 shotAlt: 'Gridiron GM trade screen, 2017 Dolphins — Miami offers picks 22 and 54 plus its 2018 first-rounder to Kansas City for pick 10 and Tyreek Hill, and the deal meter reads 78%, likely'
 shotCaption: 'the 2017 Dolphins trade screen · the Chiefs accept this 78% of the time'
 draft: false
